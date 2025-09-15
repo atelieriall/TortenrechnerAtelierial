@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tortenkalkulator</title>
+  <style>
+    body { 
+      font-family: "Segoe UI", Arial, sans-serif; 
+      background: #fff; 
+      margin: 0; 
+      padding: 20px; 
+      color: #222;
+    }
+    .overlay {
+      background: rgba(255,255,255,0.85);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card { 
+      max-width: 500px; 
+      width: 100%;
+      background: #fff; 
+      padding: 28px; 
+      border-radius: 18px; 
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08); 
+      text-align: center;
+      animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    h1 { 
+      margin: 0 0 10px 0; 
+      font-size: 26px; 
+      color: #1f2937;
+    }
+    p.lead { 
+      color: #555; 
+      margin-bottom: 20px; 
+    }
+    label { 
+      display: block; 
+      margin-top: 14px; 
+      font-weight: 500; 
+      color: #374151; 
+      text-align: left;
+    }
+    input[type="number"] { 
+      width: 100%; 
+      padding: 12px; 
+      font-size: 16px; 
+      margin-top: 6px; 
+      border: 1px solid #d1d5db; 
+      border-radius: 10px; 
+      box-sizing: border-box; 
+      transition: border 0.2s;
+    }
+    input:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+    }
+    .row { display:flex; gap:10px; }
+    .row > div { flex:1; }
+    #adultPortion, #childPortion, label[for="adultPortion"], label[for="childPortion"] {
+      display: none !important;
+    }
+    button { 
+      width: 100%; 
+      padding: 14px; 
+      margin-top: 20px; 
+      border: none; 
+      border-radius: 10px; 
+      background: linear-gradient(135deg, #4f46e5, #2563eb); 
+      color: white; 
+      font-size: 17px; 
+      cursor: pointer; 
+      transition: 0.2s ease; 
+    }
+    button:hover { transform: translateY(-2px); opacity: 0.95; }
+    .result { 
+      margin-top: 18px; 
+      padding: 14px; 
+      background: #eef2ff; 
+      border: 2px solid #c7d2fe;
+      border-radius: 10px; 
+      font-weight: 700; 
+      font-size: 18px;
+      color: #1e3a8a;
+    }
+    .note { 
+      margin-top: 12px; 
+      color: #555; 
+      font-size: 14px; 
+    }
+    footer { 
+      margin-top:14px; 
+      color:#888; 
+      font-size:13px;
+    }
+    @media (max-width:480px) {
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="card">
+      <h1>Tortenkalkulator</h1>
+      <p class="lead">Berechne die benötigte Tortenmenge nach Erwachsenen und Kindern.</p>
+
+      <label for="adults">Anzahl Erwachsene</label>
+      <input id="adults" type="number" min="0" value="10" inputmode="numeric" />
+
+      <label for="children">Anzahl Kinder</label>
+      <input id="children" type="number" min="0" value="5" inputmode="numeric" />
+
+      <div class="row">
+        <div>
+          <label for="adultPortion">Portion Erwachsener (g)</label>
+          <input id="adultPortion" type="number" min="0" value="200" />
+        </div>
+        <div>
+          <label for="childPortion">Portion Kind (g)</label>
+          <input id="childPortion" type="number" min="0" value="150" />
+        </div>
+      </div>
+
+      <button id="calcBtn">Berechnen</button>
+
+      <div class="result" id="result">Benötigte Tortenmenge: —</div>
+      <div class="note">Hinweis: Standardmäßig wird mit 200 g pro Erwachsenem und 150 g pro Kind gerechnet.</div>
+      <footer>© Atelier Patisserie</footer>
+    </div>
+  </div>
+
+  <script>
+    function calc() {
+      const adults = Math.max(0, parseInt(document.getElementById('adults').value) || 0);
+      const children = Math.max(0, parseInt(document.getElementById('children').value) || 0);
+      const adultPortion = Math.max(0, parseInt(document.getElementById('adultPortion').value) || 200);
+      const childPortion = Math.max(0, parseInt(document.getElementById('childPortion').value) || 150);
+
+      const grams = adults * adultPortion + children * childPortion;
+      const kg = grams / 1000;
+      const rounded = Math.ceil(kg * 2) / 2;
+      const displayKg = rounded >= 1 ? rounded.toFixed(1) + ' kg' : (kg.toFixed(2) + ' kg');
+
+      const resultEl = document.getElementById('result');
+      resultEl.textContent = 'Benötigte Tortenmenge: ' + displayKg + ' (ca. ' + kg.toFixed(2) + ' kg)';
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', calc);
+    ['adults','children','adultPortion','childPortion'].forEach(id=>{
+      document.getElementById(id).addEventListener('input', calc);
+    });
+    calc();
+  </script>
+</body>
+</html>
